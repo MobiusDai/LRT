@@ -142,11 +142,11 @@ The framework supports various base models and reasoning networks:
 
 The training follows a multi-stage process:
 
-1. **Stage 1 — Instruction Tuning (SFT)**: Train the reasoning network on general instruction-following data (e.g., `stepfun-ai/Step-3.5-Flash-SFT`). *Note that the results reported in this paper do not include this training stage.*
+1. **Stage 1 — Instruction Tuning (SFT) (Optional)**: Train the reasoning network on general instruction-following data (e.g., `stepfun-ai/Step-3.5-Flash-SFT`). *Note that the results reported in this paper do not include this training stage.*
 2. **Stage 2 — Math Reasoning (SFT)**: Fine-tune on math-specific datasets (e.g., `open-r1/OpenR1-Math-220k`)
 3. **Stage 3 — Reinforcement Fine-Tuning (RFT)**: Further improve with GRPO using accuracy rewards (e.g., on `BytedTsinghua-SIA/DAPO-Math-17k`)
 
-During training, only the reasoning network parameters are updated; the base LLM remains frozen.
+During training, only the reasoning network parameters are updated; the base LLM remains frozen. Our LRT still generates concise reasoning steps rather than a direct answer.
 
 ## Citation
 
